@@ -7,6 +7,7 @@ import androidx.glance.appwidget.updateAll
 import com.example.f1widgetapp.data.repository.RepositoryInterface
 import com.example.f1widgetapp.widgets.ConstructorWidget
 import com.example.f1widgetapp.widgets.DriverWidget
+import com.example.f1widgetapp.widgets.NextRaceWidget
 import com.example.f1widgetapp.widgets.refreshAllConstructorStandingsWidgets
 import com.example.f1widgetapp.widgets.refreshAllDriverStandingsWidgets
 import org.koin.core.component.KoinComponent
@@ -23,6 +24,11 @@ class UpdateWidgetsWorker(
     override suspend fun doWork(): Result {
         return try {
             Log.i(TAG, "Updating F1 data for all widgets...")
+
+            // Refresh sessions and circuit details added after earlier schedule snapshots.
+            repository.fetchAndSaveRaceSchedule().onFailure { error ->
+                Log.w(TAG, "Failed to refresh race schedule; using cached schedule", error)
+            }
 
             // Get races (will fetch from API if local database is empty)
             val racesResult = repository.getAllRaces()
@@ -68,6 +74,7 @@ class UpdateWidgetsWorker(
             // Card widgets load live from Room on compose
             DriverWidget.updateAll(applicationContext)
             ConstructorWidget.updateAll(applicationContext)
+            NextRaceWidget.updateAll(applicationContext)
 
             // Standings widgets need Glance row state rewritten, not just updateAll()
             refreshAllDriverStandingsWidgets(

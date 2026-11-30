@@ -151,7 +151,11 @@ class Repository(
     }
 
     override fun saveDriverStandingsWidgetSettings(settings: DriverStandingsWidgetSettings, widgetId: Int) {
-        val normalized = settings.copy(displayCount = settings.normalizedDisplayCount)
+        val normalized = settings.copy(
+            displayCount = settings.normalizedDisplayCount,
+            backgroundColor = settings.normalizedBackgroundColor,
+            transparency = settings.normalizedTransparency
+        )
         val gson = Gson()
         val json = gson.toJson(normalized)
         val sharedPreferences = context.getSharedPreferences("widget_driver_standings", Context.MODE_PRIVATE)
@@ -172,7 +176,11 @@ class Repository(
             try {
                 val gson = Gson()
                 val settings = gson.fromJson(json, DriverStandingsWidgetSettings::class.java)
-                settings.copy(displayCount = settings.normalizedDisplayCount)
+                settings.copy(
+                    displayCount = settings.normalizedDisplayCount,
+                    backgroundColor = settings.normalizedBackgroundColor,
+                    transparency = settings.normalizedTransparency
+                )
             } catch (e: Exception) {
                 Log.e("Repository", "Error parsing DriverStandingsWidgetSettings for widget $widgetId", e)
                 DriverStandingsWidgetSettings()
@@ -186,7 +194,11 @@ class Repository(
         settings: ConstructorStandingsWidgetSettings,
         widgetId: Int
     ) {
-        val normalized = settings.copy(displayCount = settings.normalizedDisplayCount)
+        val normalized = settings.copy(
+            displayCount = settings.normalizedDisplayCount,
+            backgroundColor = settings.normalizedBackgroundColor,
+            transparency = settings.normalizedTransparency
+        )
         val gson = Gson()
         val json = gson.toJson(normalized)
         val sharedPreferences =
@@ -211,7 +223,11 @@ class Repository(
             try {
                 val gson = Gson()
                 val settings = gson.fromJson(json, ConstructorStandingsWidgetSettings::class.java)
-                settings.copy(displayCount = settings.normalizedDisplayCount)
+                settings.copy(
+                    displayCount = settings.normalizedDisplayCount,
+                    backgroundColor = settings.normalizedBackgroundColor,
+                    transparency = settings.normalizedTransparency
+                )
             } catch (e: Exception) {
                 Log.e(
                     "Repository",

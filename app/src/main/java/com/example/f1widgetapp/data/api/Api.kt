@@ -113,7 +113,13 @@ class Api(
                     time = raceResponse.time,
                     circuitName = raceResponse.circuit?.circuitName,
                     sprintDate = raceResponse.sprint?.date,
-                    sprintTime = raceResponse.sprint?.time
+                    sprintTime = raceResponse.sprint?.time,
+                    circuitLocality = raceResponse.circuit?.location?.locality,
+                    circuitCountry = raceResponse.circuit?.location?.country,
+                    qualifyingDate = raceResponse.qualifying?.date,
+                    qualifyingTime = raceResponse.qualifying?.time,
+                    sprintQualifyingDate = raceResponse.sprintQualifying?.date,
+                    sprintQualifyingTime = raceResponse.sprintQualifying?.time
                 )
             }
             Result.success(result)

@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -31,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.example.f1widgetapp.data.modals.ConstructorStandingsWidgetSettings
+import com.example.f1widgetapp.composables.WidgetAppearanceControls
 import com.example.f1widgetapp.ui.theme.F1WidgetAppTheme
 import com.example.f1widgetapp.viewmodels.ConstructorStandingsViewModel
 import kotlinx.coroutines.Dispatchers
@@ -64,11 +67,19 @@ class ConstructorStandingsWidgetSettingsActivity : ComponentActivity() {
             var displayCount by remember {
                 mutableIntStateOf(ConstructorStandingsWidgetSettings.DEFAULT_DISPLAY_COUNT)
             }
+            var backgroundColor by remember {
+                mutableIntStateOf(ConstructorStandingsWidgetSettings.DEFAULT_BACKGROUND_COLOR)
+            }
+            var transparency by remember {
+                mutableStateOf(ConstructorStandingsWidgetSettings.DEFAULT_TRANSPARENCY)
+            }
             var loaded by remember { mutableStateOf(false) }
 
             LaunchedEffect(widgetId) {
                 val settings = viewModel.getWidgetSettings(widgetId)
                 displayCount = settings.normalizedDisplayCount
+                backgroundColor = settings.normalizedBackgroundColor
+                transparency = settings.normalizedTransparency
                 loaded = true
             }
 
@@ -83,7 +94,8 @@ class ConstructorStandingsWidgetSettingsActivity : ComponentActivity() {
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .padding(top = 64.dp, start = 32.dp, end = 32.dp),
+                                .padding(top = 64.dp, start = 32.dp, end = 32.dp)
+                                .verticalScroll(rememberScrollState()),
                             verticalArrangement = Arrangement.Top,
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
@@ -117,11 +129,20 @@ class ConstructorStandingsWidgetSettingsActivity : ComponentActivity() {
                                 )
                             }
 
+                            WidgetAppearanceControls(
+                                backgroundColor = backgroundColor,
+                                onBackgroundColorChange = { backgroundColor = it },
+                                transparency = transparency,
+                                onTransparencyChange = { transparency = it }
+                            )
+
                             Button(
                                 enabled = loaded,
                                 onClick = {
                                     val settings = ConstructorStandingsWidgetSettings(
-                                        displayCount = displayCount
+                                        displayCount = displayCount,
+                                        backgroundColor = backgroundColor,
+                                        transparency = transparency
                                     )
                                     Log.d(
                                         "StandingsWidget",

@@ -9,4 +9,6 @@
     <string name="title_activity_constructor_widget_settings">ConstructorWidgetSettingsActivity</string>
     <string name="title_activity_driver_standings_widget_settings">DriverStandingsWidgetSettingsActivity</string>
     <string name="title_activity_constructor_standings_widget_settings">ConstructorStandingsWidgetSettingsActivity</string>
+        <string name="title_activity_next_race_widget_settings">NextRaceWidgetSettingsActivity</string>
+        <string name="next_race_widget_description">Shows the next Formula 1 race weekend and session times</string>
 </resources>

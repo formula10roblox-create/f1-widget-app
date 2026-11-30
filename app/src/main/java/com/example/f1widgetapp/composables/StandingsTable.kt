@@ -51,6 +51,8 @@ private val LabelStyle = TextStyle(
 fun StandingsTable(
     title: String,
     rows: List<StandingRowState>,
+    backgroundColor: Int = 0xFF708090.toInt(),
+    transparency: Float = 0.9f,
     modifier: GlanceModifier = GlanceModifier,
     onSettingsClick: Action? = null
 ) {
@@ -63,7 +65,7 @@ fun StandingsTable(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(ColorProvider(Color(0xE6708090)))
+            .background(ColorProvider(Color(backgroundColor).copy(alpha = transparency)))
             .padding(8.dp)
     ) {
         Row(

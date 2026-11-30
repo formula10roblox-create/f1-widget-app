@@ -34,11 +34,22 @@ data class RaceResponse(
     @SerializedName("Circuit")
     val circuit: Circuit? = null,
     @SerializedName("Sprint")
-    val sprint: SessionTime? = null
+    val sprint: SessionTime? = null,
+    @SerializedName("Qualifying")
+    val qualifying: SessionTime? = null,
+    @SerializedName("SprintQualifying")
+    val sprintQualifying: SessionTime? = null
 )
 
 data class Circuit(
-    val circuitName: String
+    val circuitName: String,
+    @SerializedName("Location")
+    val location: CircuitLocation? = null
+)
+
+data class CircuitLocation(
+    val locality: String? = null,
+    val country: String? = null
 )
 
 data class SessionTime(
@@ -56,13 +67,21 @@ data class Race(
     val time: String,  // Race time: "17:00:00Z"
     val circuitName: String?,
     val sprintDate: String? = null,  // Sprint date: "2025-11-08" (if exists)
-    val sprintTime: String? = null   // Sprint time: "14:00:00Z" (if exists)
+    val sprintTime: String? = null,  // Sprint time: "14:00:00Z" (if exists)
+    val circuitLocality: String? = null,
+    val circuitCountry: String? = null,
+    val qualifyingDate: String? = null,
+    val qualifyingTime: String? = null,
+    val sprintQualifyingDate: String? = null,
+    val sprintQualifyingTime: String? = null
 ) {
+    fun getRaceStartTimeMillis(): Long = calculateStartTime(date, time)
+
     /**
      * Calculate the end time of the main race (race start + 2 hours)
      */
     fun getRaceEndTimeMillis(): Long {
-        return calculateEndTime(date, time, durationHours = 2)
+        return getRaceStartTimeMillis() + (2 * 60 * 60 * 1000)
     }
 
     /**
@@ -83,10 +102,13 @@ data class Race(
      * Helper function to calculate event end time
      */
     private fun calculateEndTime(date: String, time: String, durationHours: Int): Long {
+        return calculateStartTime(date, time) + (durationHours * 60 * 60 * 1000)
+    }
+
+    private fun calculateStartTime(date: String, time: String): Long {
         val dateTime = "${date}T${time}"
         val formatter = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
         formatter.timeZone = TimeZone.getTimeZone("UTC")
-        val startTime = formatter.parse(dateTime)?.time ?: 0L
-        return startTime + (durationHours * 60 * 60 * 1000)
+        return formatter.parse(dateTime)?.time ?: 0L
     }
 }

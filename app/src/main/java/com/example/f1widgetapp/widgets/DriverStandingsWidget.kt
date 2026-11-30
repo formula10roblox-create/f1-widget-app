@@ -35,9 +35,8 @@ object DriverStandingsWidget : GlanceAppWidget(), KoinComponent {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val widgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
-        val storedCount = repository
-            .getDriverStandingsWidgetSettings(widgetId)
-            .normalizedDisplayCount
+        val storedSettings = repository.getDriverStandingsWidgetSettings(widgetId)
+        val storedCount = storedSettings.normalizedDisplayCount
 
         val drivers = repository.getAllDrivers().getOrDefault(emptyList()).sortedBy {
             it.position?.toIntOrNull() ?: Int.MAX_VALUE
@@ -78,10 +77,18 @@ object DriverStandingsWidget : GlanceAppWidget(), KoinComponent {
             }
             val openSettings = actionStartActivity(settingsIntent)
 
-            key(displayCount, lastUpdate, standingRows.size) {
+            key(
+                displayCount,
+                lastUpdate,
+                standingRows.size,
+                storedSettings.normalizedBackgroundColor,
+                storedSettings.normalizedTransparency
+            ) {
                 StandingsTable(
                     title = "Top $displayCount",
                     rows = standingRows,
+                    backgroundColor = storedSettings.normalizedBackgroundColor,
+                    transparency = storedSettings.normalizedTransparency,
                     modifier = GlanceModifier.fillMaxSize(),
                     onSettingsClick = openSettings
                 )

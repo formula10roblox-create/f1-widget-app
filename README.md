@@ -14,6 +14,8 @@ Android home-screen widgets for Formula 1 driver and constructor standings. Data
 
 - Individual **driver** and **constructor** card widgets
 - Full **driver** and **constructor** standings table widgets
+- **Next race** widget with qualifying, sprint, race, circuit, and local session times
+- Per-widget background color and transparency controls; the next-race widget is resizable
 - Per-widget background color and transparency
 - Battery-friendly updates via WorkManager (scheduled from the next race/sprint, not fixed polling)
 - Offline-friendly Room cache plus local JSON for team colors/images
